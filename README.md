@@ -1,5 +1,11 @@
 # 鲸鱼娘精简桌宠 · Mesugaki Lite Pet
 
+[下载 Windows x64 免安装版](https://github.com/OjjYeyaolianqilai/mesugaki-lite-pet/releases/download/v1.1.5/mesugaki-lite-pet-v1.1.5-win64.zip) · [更新说明](https://github.com/OjjYeyaolianqilai/mesugaki-lite-pet/releases/tag/v1.1.5)
+
+![鲸鱼娘手持掌机，六种表情分别为待机、说话、开心、吐舌、生气和受击](docs/gaming-faces.png)
+
+1.1.5 使用鲸鱼娘 1.2.1 的掌机坐姿。过关时她会笑，失误时会吃惊。六段动画共用同一套身体动作，切换表情时保留脸型和腿部比例。右键选择「动画演示」可以逐段预览。
+
 一个 **Electron 透明桌宠**：读《东方妖妖梦》联机 mod 写出的日志，按游戏事件说一句台词、播一段动画。
 不注入游戏、不读内存、不发按键——**只单向读两个文本文件**，游戏完全不知道桌宠存在。
 
@@ -8,7 +14,7 @@
 ## 特性
 
 - **6 段动画**：`idle` / `talk` / `angry` / `happy` / `tongue` / `failure`，1.25 倍速播放
-- **事件驱动**：18 个事件共 167 句台词，最后一行按冷却随机挑一句
+- **事件驱动**。配置包含 20 个事件、177 句台词，按游戏事件选择动画。
 - **一句 7 秒**：气泡 + 动画 7.0 秒，加 0.6 秒收尾；**播放中不接新台词**（HTTP 返回 429，游戏事件直接丢弃，不排队）
 - **始终置顶**：`screen-saver` 层级并每 2 秒重新抬升，压得住最大化窗口与窗口化游戏
 - **交互**：拖动、滚轮、右键统一按**角色实际不透明像素**判定；人物外围的透明区域鼠标直接穿透到下层窗口（拖动或菜单打开时保留鼠标）。滚轮缩放 25%～150%，按当前显示器工作区定位，支持副屏与负坐标
@@ -17,7 +23,11 @@
 
 ## 快速开始
 
-### 方式一：下载源码 zip（推荐，最省事）
+### 使用免安装版
+
+完整解压 Windows x64 压缩包，双击 `启动桌宠.vbs` 即可。包内已含 Electron 运行时，不含游戏。已有用户也可以先退出桌宠，仅替换原目录中 `assets` 下的六个 WebM 文件，保留自己的配置和台词。
+
+### 从源码启动
 
 1. 点页面上方 **Code → Download ZIP**
 2. 解压，进入 `mesugaki-lite-pet-*` 文件夹
@@ -77,11 +87,11 @@ EVENT_NAME key=value key=value
 
 桌宠用正则 `^([A-Z][A-Z_]+)` 取事件名，再查 `config.json` 的 `events` 表。带 `frame=` 的行按 `session|event|frame` 去重，防止网络回滚重放。
 
-当前支持 18 个事件：
+当前配置包含以下 20 个事件。
 
 ```
 PLAYER_DIE  PLAYER_BOMB  GHOST
-BOT_MISS  BOT_HIT  BOT_DEATHBOMB
+BOT_MISS  BOT_HIT  BOT_DEATHBOMB  BOT_DIE  BOT_BOMB
 POWER_FULL  POWER_LOW
 STAGE_START  STAGE_CLEAR  BORDER_START  BORDER_END  SPELL_START  BOSS_ENTER
 GAME_END  GAME_OVER  CONTINUE  SESSION_END

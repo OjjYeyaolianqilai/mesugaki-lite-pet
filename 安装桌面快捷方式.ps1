@@ -7,6 +7,7 @@ $items = @(
   @{ Name='鲸鱼娘桌宠';       Target='启动桌宠.vbs'; Desc='只启动鲸鱼娘桌宠' }
 )
 foreach ($it in $items) {
+  if (-not (Test-Path -LiteralPath (Join-Path $base $it.Target) -PathType Leaf)) { continue }
   $lnk = Join-Path $desktop ($it.Name + '.lnk')
   $s = $ws.CreateShortcut($lnk)
   $s.TargetPath = Join-Path $base $it.Target

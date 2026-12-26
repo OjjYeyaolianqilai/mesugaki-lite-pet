@@ -22,7 +22,7 @@
 - **DeepSeek 版女仆鲸鱼娘形象设计**：B 站 [@ZipZipPipe](https://space.bilibili.com/4168597)
 - **形象授权声明原文**：<https://www.bilibili.com/opus/1247156596114456581>
   —— 「大肥鱼是遵守 CC BY-NC-SA 4.0 协议的形象，不可以以任何形式商业化。」
-- **本套动画**：AI 视频生成（绿幕源）→ 抠像 → 裁切 → 640×360 VP9-alpha 转码；剪辑、转码与打包由本仓库作者完成。
+- **1.1.5 掌机动画**。采用[鲸鱼娘 1.2.1](https://github.com/OjjYeyaolianqilai/mesugaki-whale-girl-deskpet)的打游戏坐姿和腿部调色图层，叠加 AI 辅助绘制的眉眼及口型。六段动画均以 1152 × 648、24 帧/秒的透明 VP9 WebM 发布。新版图标和预览图沿用同一素材许可。
 
 ## 3. 关于 AI 生成
 
